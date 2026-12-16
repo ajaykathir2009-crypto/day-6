@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+int main()
+{
+    char *city[5] = {
+        "Chennai",
+        "Bangalore",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad"
+    };
+
+    int i;
+
+    printf("City Names:\n");
+
+    for (i = 0; i < 5; i++)
+    {
+        printf("%s\n", city[i]);
+    }
+
+    return 0;
+}
