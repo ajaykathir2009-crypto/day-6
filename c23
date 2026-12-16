@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main()
+{
+    char *str;
+    int n, i, vowels = 0, consonants = 0;
+    char ch;
+
+    printf("Enter maximum string size: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 10000)
+        return 0;
+
+    str = (char *)malloc((n + 1) * sizeof(char));
+
+    if (str == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter a string: ");
+
+    scanf(" ");
+    fgets(str, n + 1, stdin);
+
+    for (i = 0; str[i] != '\0' && str[i] != '\n'; i++)
+    {
+        ch = tolower((unsigned char)str[i]);
+
+        if (isalpha((unsigned char)ch))
+        {
+            if (ch == 'a' || ch == 'e' || ch == 'i' ||
+                ch == 'o' || ch == 'u')
+                vowels++;
+            else
+                consonants++;
+        }
+    }
+
+    printf("Vowels = %d\n", vowels);
+    printf("Consonants = %d", consonants);
+
+    free(str);
+
+    return 0;
+}
