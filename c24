@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int **a, **b, **c;
+    int r, col, i, j;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &col);
+
+    if (r <= 0 || col <= 0)
+        return 0;
+
+    a = malloc(r * sizeof(int *));
+    b = malloc(r * sizeof(int *));
+    c = malloc(r * sizeof(int *));
+
+    if (a == NULL || b == NULL || c == NULL)
+    {
+        printf("Memory allocation failed");
+        free(a);
+        free(b);
+        free(c);
+        return 1;
+    }
+
+    for (i = 0; i < r; i++)
+    {
+        a[i] = malloc(col * sizeof(int));
+        b[i] = malloc(col * sizeof(int));
+        c[i] = malloc(col * sizeof(int));
+
+        if (a[i] == NULL || b[i] == NULL || c[i] == NULL)
+        {
+            printf("Memory allocation failed");
+
+            for (j = 0; j <= i; j++)
+            {
+                free(a[j]);
+                free(b[j]);
+                free(c[j]);
+            }
+
+            free(a);
+            free(b);
+            free(c);
+
+            return 1;
+        }
+    }
+
+    printf("Enter first matrix:\n");
+
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++)
+            scanf("%d", &a[i][j]);
+
+    printf("Enter second matrix:\n");
+
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++)
+            scanf("%d", &b[i][j]);
+
+    for (i = 0; i < r; i++)
+    {
+        for (j = 0; j < col; j++)
+        {
+            c[i][j] = a[i][j] + b[i][j];
+        }
+    }
+
+    printf("Sum of matrices:\n");
+
+    for (i = 0; i < r; i++)
+    {
+        for (j = 0; j < col; j++)
+            printf("%d ", c[i][j]);
+
+        printf("\n");
+    }
+
+    for (i = 0; i < r; i++)
+    {
+        free(a[i]);
+        free(b[i]);
+        free(c[i]);
+    }
+
+    free(a);
+    free(b);
+    free(c);
+
+    return 0;
+}
