@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Employee
+{
+    int id;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct Employee *p;
+
+    p = (struct Employee *)malloc(sizeof(struct Employee));
+
+    if (p == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter employee ID: ");
+    scanf("%d", &p->id);
+
+    printf("Enter employee name: ");
+    scanf(" %49[^\n]", p->name);
+
+    printf("Enter salary: ");
+    scanf("%f", &p->salary);
+
+    printf("\nOriginal Employee Details\n");
+    printf("ID = %d\n", p->id);
+    printf("Name = %s\n", p->name);
+    printf("Salary = %.2f\n", p->salary);
+
+    printf("\nEnter new employee details\n");
+
+    printf("Enter new name: ");
+    scanf(" %49[^\n]", p->name);
+
+    printf("Enter new salary: ");
+    scanf("%f", &p->salary);
+
+    printf("\nModified Employee Details\n");
+    printf("ID = %d\n", p->id);
+    printf("Name = %s\n", p->name);
+    printf("Salary = %.2f\n", p->salary);
+
+    free(p);
+
+    return 0;
+}
